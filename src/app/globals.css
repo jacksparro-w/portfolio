@@ -1,0 +1,431 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #F5F5F2;
+  --ink: #171717;
+  --ink-soft: #6B6B66;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ==================== FULL-SCREEN 100SVH HERO SECTION ==================== */
+.hero-stage {
+  position: relative;
+  height: 100svh;
+  min-height: 680px;
+  width: 100%;
+  overflow: hidden;
+  background-color: #1f74c7;
+}
+
+.hero-bg-wrap {
+  position: absolute;
+  inset: -2.5%;
+  width: 105%;
+  height: 105%;
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  animation: ambientBreath 24s ease-in-out infinite alternate;
+}
+
+@keyframes ambientBreath {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.035);
+  }
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 52% 48% at 26% 32%, rgba(12, 56, 112, 0.24) 0%, rgba(12, 56, 112, 0.0) 76%),
+    linear-gradient(180deg, rgba(14, 58, 116, 0.18) 0%, rgba(14, 58, 116, 0) 24%, rgba(10, 22, 34, 0.12) 100%);
+  pointer-events: none;
+}
+
+.sunbeams-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.sunbeam {
+  position: absolute;
+  top: -22%;
+  right: -8%;
+  width: 58%;
+  height: 135%;
+  background: linear-gradient(
+    128deg,
+    rgba(255, 249, 214, 0) 20%,
+    rgba(255, 248, 205, 0.22) 45%,
+    rgba(255, 252, 228, 0.08) 62%,
+    rgba(255, 249, 214, 0) 82%
+  );
+  transform-origin: top right;
+  animation: beamSway 11s ease-in-out infinite alternate;
+  filter: blur(18px);
+}
+
+.sunbeam-2 {
+  width: 44%;
+  right: 6%;
+  opacity: 0.65;
+  animation: beamSway2 14s ease-in-out infinite alternate;
+}
+
+@keyframes beamSway {
+  0% {
+    transform: rotate(-4deg) scaleX(0.95);
+    opacity: 0.42;
+  }
+  100% {
+    transform: rotate(3deg) scaleX(1.08);
+    opacity: 0.78;
+  }
+}
+
+@keyframes beamSway2 {
+  0% {
+    transform: rotate(2deg) scaleX(1.05);
+    opacity: 0.55;
+  }
+  100% {
+    transform: rotate(-5deg) scaleX(0.92);
+    opacity: 0.28;
+  }
+}
+
+.sun-flare {
+  position: absolute;
+  top: -12%;
+  right: -6%;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 250, 220, 0.42) 0%, rgba(255, 236, 179, 0.14) 45%, rgba(255, 250, 220, 0) 72%);
+  animation: flarePulse 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes flarePulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.14);
+    opacity: 0.92;
+  }
+}
+
+#ambientCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-headline {
+  color: #FFFFFF;
+  text-shadow: 0 2px 22px rgba(10, 42, 88, 0.24);
+}
+
+@keyframes heroEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-1 {
+  animation: heroEnter 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.enter-2 {
+  animation: heroEnter 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+.enter-3 {
+  animation: heroEnter 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+.enter-pill {
+  animation: heroEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+/* Sticky Adaptive Header (transparent over hero -> frosted cream on scroll) */
+#siteHeader {
+  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+#siteHeader.scrolled {
+  background: rgba(245, 245, 242, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(23, 23, 23, 0.08);
+}
+
+#siteHeader.scrolled .brand-wordmark {
+  color: #171717;
+  text-shadow: none;
+}
+
+#siteHeader.scrolled .nav-glass-pill {
+  color: #40403C;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+#siteHeader.scrolled .nav-glass-pill:hover {
+  color: #171717;
+  background: rgba(23, 23, 23, 0.06);
+}
+
+#siteHeader.scrolled .header-cta {
+  background: #171717;
+  color: #F5F5F2;
+  border-color: #171717;
+}
+
+#siteHeader.scrolled #mobileMenuBtn {
+  color: #171717;
+  background: rgba(23, 23, 23, 0.06);
+  border-color: rgba(23, 23, 23, 0.12);
+}
+
+.nav-glass-pill {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 4px 14px rgba(12, 45, 92, 0.08);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-glass-pill:hover {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.46);
+}
+
+.cta-glass {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.cta-glass:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+.bottom-pill {
+  background: rgba(245, 245, 242, 0.92);
+  color: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.28);
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.bottom-pill:hover {
+  background: rgba(255, 255, 255, 0.97);
+  transform: translateY(-2px);
+}
+
+.ios-notif {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", var(--font-inter), Inter, sans-serif;
+  background: rgba(242, 245, 248, 0.72);
+  color: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(22px) saturate(1.65);
+  -webkit-backdrop-filter: blur(22px) saturate(1.65);
+  box-shadow: 0 14px 34px -10px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+  pointer-events: none;
+}
+
+.ios-notif.shown {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ios-notif:hover {
+  background: rgba(248, 250, 252, 0.86);
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* ==================== COFOUNDER MOSAIC SQUARE FADE ==================== */
+.mosaic-edge {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  width: 100%;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.mosaic-cell {
+  aspect-ratio: 1 / 1;
+}
+
+/* ==================== SECTION 2: 3-STEP EXPANDING ACCORDION ==================== */
+.step-panel {
+  flex: 1 1 0%;
+  transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.step-panel.expanded {
+  flex: 4.5 1 0%;
+}
+
+.step-panel-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% center;
+  transform: scale(1.06);
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    object-position 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
+  will-change: transform;
+}
+
+.step-panel:not(.expanded):hover .step-panel-bg {
+  transform: scale(1.1);
+}
+
+.step-panel.expanded .step-panel-bg {
+  object-position: center center;
+  transform: scale(1.0);
+}
+
+.step-panel-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.step-panel .step-expanded-body {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease 0.1s, transform 0.35s ease 0.1s;
+  pointer-events: none;
+}
+
+.step-panel.expanded .step-expanded-body {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ==================== BENTO GLASS BACKDROPS ==================== */
+.bento-sky-1 {
+  background: linear-gradient(155deg, #74b2e6 0%, #b4d9ef 52%, #dcebd0 100%);
+}
+.bento-sky-2 {
+  background: linear-gradient(155deg, #5d97cf 0%, #9ec7e2 56%, #d9e4d1 100%);
+}
+.bento-sky-3 {
+  background: linear-gradient(155deg, #7ab7d8 0%, #c6e2db 58%, #e4ebd5 100%);
+}
+.bento-sky-4 {
+  background: linear-gradient(155deg, #69a7db 0%, #b7d6ea 52%, #e9dec8 100%);
+}
+.bento-sky-5 {
+  background: linear-gradient(155deg, #5a9bd4 0%, #a5cde8 52%, #d8ead4 100%);
+}
+.bento-sky-6 {
+  background: linear-gradient(155deg, #7db4d9 0%, #c5dfea 55%, #e2e9d6 100%);
+}
+
+.frosted-widget {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 14px 32px -14px rgba(15, 35, 60, 0.22);
+}
+
+/* Scroll reveal */
+@keyframes buildShowcaseZoom {
+  0% {
+    opacity: 0.72;
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.0);
+  }
+}
+
+.build-showcase-img {
+  animation: buildShowcaseZoom 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .step-accordion {
+    flex-direction: column;
+    height: auto !important;
+  }
+  .step-panel {
+    flex: none !important;
+    min-height: 84px;
+  }
+  .step-panel.expanded {
+    min-height: 360px;
+  }
+}

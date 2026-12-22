@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brajin S J — Software Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cream: '#F5F5F2',
+            ink: '#171717',
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="antialiased selection:bg-sky-600 selection:text-white">
+
+  <!-- FLOATING STICKY ADAPTIVE HEADER -->
+  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-40 px-5 sm:px-9 py-4">
+    <div class="max-w-[1380px] mx-auto flex items-center justify-between">
+      <a href="#home" class="brand-wordmark font-serif text-white text-[28px] sm:text-[31px] leading-none tracking-tight drop-shadow-sm transition-colors">
+        Brajin S J
+      </a>
+
+      <nav class="hidden md:flex items-center gap-2 text-[14.5px] font-normal tracking-[0.15px]">
+        <a href="#workspace" class="nav-glass-pill px-3.5 py-2 rounded-[8px]">Workspace</a>
+        <a href="#process" class="nav-glass-pill px-3.5 py-2 rounded-[8px]">Approach</a>
+        <a href="#toolkit" class="nav-glass-pill px-3.5 py-2 rounded-[8px]">Toolkit</a>
+        <a href="#builds" class="nav-glass-pill px-3.5 py-2 rounded-[8px]">Projects</a>
+        <a href="#cta" class="header-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#F5F5F2] text-[#171717] border border-black/10 font-medium hover:opacity-90 transition-all">
+          <span>Contact</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
+      </nav>
+
+      <button id="mobileMenuBtn" type="button" aria-label="Open menu" class="md:hidden nav-glass-pill w-10 h-10 rounded-[8px] flex items-center justify-center">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden mt-3 rounded-2xl bg-white/95 backdrop-blur-xl p-3 shadow-xl border border-black/5 text-[#171717]">
+      <div class="flex flex-col gap-1 text-sm font-medium">
+        <a href="#workspace" class="mobile-link px-3.5 py-2.5 rounded-lg hover:bg-black/5">Workspace</a>
+        <a href="#process" class="mobile-link px-3.5 py-2.5 rounded-lg hover:bg-black/5">Approach</a>
+        <a href="#toolkit" class="mobile-link px-3.5 py-2.5 rounded-lg hover:bg-black/5">Toolkit</a>
+        <a href="#builds" class="mobile-link px-3.5 py-2.5 rounded-lg hover:bg-black/5">Projects</a>
+        <a href="#cta" class="mobile-link px-3.5 py-2.5 rounded-lg bg-[#171717] text-[#F5F5F2] text-center mt-1">Contact &rsaquo;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== FIXED HERO SECTION ==================== -->
+  <section id="home" class="hero-stage flex flex-col justify-between pt-20">
+    <div id="heroBgWrap" class="hero-bg-wrap">
+      <img
+        src="./assets/hero-bg.png"
+        alt="Sunlit rooftop studio terrace overlooking a city skyline"
+        class="hero-bg-img"
+      />
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="sunbeams-layer" aria-hidden="true">
+      <div class="sun-flare"></div>
+      <div class="sunbeam"></div>
+      <div class="sunbeam sunbeam-2"></div>
+    </div>
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+    <!-- Main Hero Body -->
+    <div class="relative z-20 flex-1 w-full max-w-[1380px] mx-auto px-5 sm:px-9 pt-10 sm:pt-14 pb-28 flex flex-col lg:flex-row lg:items-start justify-between gap-10">
+      <!-- Left-Aligned Hero Stack -->
+      <div class="max-w-[500px] space-y-5">
+        <h1 class="hero-headline enter-1 text-[38px] sm:text-[46px] font-normal leading-[1.08] tracking-[-0.015em]">
+          Brajin builds<br />
+          scalable backends<br />
+          &amp; AI web apps
+        </h1>
+
+        <p class="enter-2 text-[15.5px] sm:text-[16px] font-normal leading-[1.45] tracking-[0.15px] text-white/95 max-w-[420px]">
+          Full-Stack Developer crafting Spring Boot, FastAPI, Next.js &amp; Generative AI applications with clean layered architecture.
+        </p>
+
+        <div class="enter-3 flex flex-wrap items-center gap-3 pt-1">
+          <a href="#builds" class="inline-flex items-center gap-1.5 px-5 py-3 rounded-[8px] bg-[#F5F5F2] text-[#171717] border border-black/10 text-[15.5px] font-normal hover:bg-white hover:-translate-y-0.5 transition-all shadow-sm">
+            <span>View projects</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </a>
+          <a href="https://github.com/jacksparro-w" target="_blank" rel="noopener noreferrer" class="cta-glass inline-flex items-center gap-2 px-5 py-3 rounded-[8px] text-[15.5px] font-normal">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span>GitHub Profile</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Floating Sequential Notification Stack -->
+      <div class="lg:self-end lg:mb-10 w-full max-w-[340px] space-y-2.5 ml-auto">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[11px] font-medium uppercase tracking-wider text-white/85 drop-shadow-sm">Live Build Feed</span>
+          <button id="replayFeedBtn" type="button" class="text-[11px] font-medium text-white/85 hover:text-white underline underline-offset-2 drop-shadow-sm">
+            Replay
+          </button>
+        </div>
+
+        <button type="button" data-build="auction" class="ios-notif w-full text-left rounded-[16px] p-3.5 flex items-start gap-3 cursor-pointer">
+          <div class="w-9 h-9 rounded-[10px] bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13.5px] font-semibold text-[#171717] truncate">FastAPI Auction API live</span>
+              <span class="text-[11px] text-neutral-500 shrink-0">Intern</span>
+            </div>
+            <p class="text-[12.5px] text-neutral-700 leading-snug mt-0.5">
+              RESTful auction workflows integrated with React Native client.
+            </p>
+          </div>
+        </button>
+
+        <button type="button" data-build="ecommerce" class="ios-notif w-full text-left rounded-[16px] p-3.5 flex items-start gap-3 cursor-pointer">
+          <div class="w-9 h-9 rounded-[10px] bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="server" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13.5px] font-semibold text-[#171717] truncate">Spring Boot E-Commerce</span>
+              <span class="text-[11px] text-neutral-500 shrink-0">Java</span>
+            </div>
+            <p class="text-[12.5px] text-neutral-700 leading-snug mt-0.5">
+              Layered Controller, Service &amp; JPA Repository REST APIs.
+            </p>
+          </div>
+        </button>
+
+        <button type="button" data-build="edna" class="ios-notif w-full text-left rounded-[16px] p-3.5 flex items-start gap-3 cursor-pointer">
+          <div class="w-9 h-9 rounded-[10px] bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13.5px] font-semibold text-[#171717] truncate">E-DNA Analysis (LLM)</span>
+              <span class="text-[11px] text-neutral-500 shrink-0">GenAI</span>
+            </div>
+            <p class="text-[12.5px] text-neutral-700 leading-snug mt-0.5">
+              Full-stack application workflow with LLM integration.
+            </p>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom-Center Frosted Scroll Cue Pill -->
+    <div class="enter-pill absolute bottom-10 left-1/2 -translate-x-1/2 z-30 w-max max-w-[92vw]">
+      <a href="#workspace" class="bottom-pill inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-[13.5px] font-medium tracking-[-0.135px]">
+        <span class="relative flex h-2.5 w-2.5 shrink-0">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+        </span>
+        <span>Explore Brajin's interactive engineering workspace</span>
+        <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-neutral-600 shrink-0"></i>
+      </a>
+    </div>
+
+    <!-- Cofounder.co Mosaic Square-Block Fade Transition into Off-White -->
+    <div id="heroMosaic" class="mosaic-edge absolute bottom-0 left-0 right-0 z-20"></div>
+  </section>
+
+  <!-- ==================== SECTION 1: INTERACTIVE WORKSPACE WINDOW ==================== -->
+  <section id="workspace" class="max-w-6xl mx-auto px-5 sm:px-8 pt-24 pb-20 scroll-mt-16">
+    <div class="text-center max-w-2xl mx-auto space-y-3 reveal">
+      <h2 class="text-3xl sm:text-[42px] font-medium tracking-[-0.025em] leading-[1.12] text-[#171717]">
+        Brajin designs, builds, and ships full-stack &amp; AI software.
+      </h2>
+      <p class="text-[15.5px] sm:text-[16.5px] text-neutral-500 leading-relaxed">
+        Click any app in the workspace dock below to inspect Brajin's projects, FastAPI internship, tech stack, and education—or ask a quick question in the chat pane.
+      </p>
+    </div>
+
+    <!-- macOS-style Interactive Desktop Window -->
+    <div class="mt-12 bg-white rounded-[22px] border border-black/[0.09] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.16)] overflow-hidden reveal">
+      <!-- Window Chrome -->
+      <div class="px-4 py-3 bg-[#FAFAF8] border-b border-black/[0.06] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#FF5F57]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#FEBC2E]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#28C840]"></span>
+          <span class="ml-3 text-xs font-medium text-neutral-500">Brajin S J — Developer Workspace</span>
+        </div>
+        <span class="text-[11px] font-mono text-neutral-400 hidden sm:inline">B.E. CSE '27 &bull; CGPA 8.35</span>
+      </div>
+
+      <!-- 3-Pane Interactive Body -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[460px]">
+        <!-- Left Chat Pane -->
+        <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-black/[0.06] bg-[#FCFCFA] flex flex-col justify-between p-4">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2.5 pb-2 border-b border-black/[0.05]">
+              <div class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-serif font-bold text-sm">B</div>
+              <div>
+                <div class="text-xs font-semibold">Ask about Brajin</div>
+                <div class="text-[11px] text-emerald-600 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Grounded in resume</div>
+              </div>
+            </div>
+
+            <div id="workspaceChatLog" class="space-y-2.5 max-h-[250px] overflow-y-auto pr-1 text-[13px]">
+              <div class="bg-[#171717] text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 ml-6">
+                What's Brajin's primary backend &amp; full-stack experience?
+              </div>
+              <div class="bg-white border border-black/[0.07] text-neutral-700 rounded-2xl rounded-tl-sm px-3.5 py-2.5 mr-4 leading-relaxed">
+                He completed a <strong>FastAPI Developer</strong> internship building RESTful auction APIs integrated with React Native, built a layered <strong>Spring Boot E-Commerce</strong> backend, and worked on LLM integration for <strong>E-DNA Analysis</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 space-y-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-quick-ask="skills" class="text-[11px] px-2.5 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 transition-colors">Tech stack?</button>
+              <button type="button" data-quick-ask="education" class="text-[11px] px-2.5 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 transition-colors">Education &amp; CGPA?</button>
+              <button type="button" data-quick-ask="contact" class="text-[11px] px-2.5 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 transition-colors">Contact info?</button>
+            </div>
+            <form id="workspaceChatForm" class="flex items-center gap-2 bg-white border border-black/[0.1] rounded-xl px-3 py-2">
+              <input id="workspaceChatInput" type="text" placeholder="Ask about skills, projects..." class="w-full text-xs focus:outline-none bg-transparent" />
+              <button type="submit" aria-label="Send" class="w-6 h-6 rounded-lg bg-[#171717] text-white flex items-center justify-center shrink-0 hover:opacity-85">
+                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Center Vertical App Dock -->
+        <div class="lg:col-span-1 border-b lg:border-b-0 lg:border-r border-black/[0.06] bg-[#F7F7F4] p-2.5 flex lg:flex-col items-center justify-center gap-2">
+          <button type="button" data-app="overview" title="Overview" class="dock-btn w-10 h-10 rounded-xl bg-[#171717] text-white flex items-center justify-center transition-all shadow-sm">
+            <i data-lucide="home" class="w-4 h-4"></i>
+          </button>
+          <button type="button" data-app="projects" title="Projects (3)" class="dock-btn relative w-10 h-10 rounded-xl bg-white text-neutral-600 border border-black/[0.07] hover:text-[#171717] flex items-center justify-center transition-all">
+            <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-bold flex items-center justify-center">3</span>
+          </button>
+          <button type="button" data-app="internship" title="Internship" class="dock-btn relative w-10 h-10 rounded-xl bg-white text-neutral-600 border border-black/[0.07] hover:text-[#171717] flex items-center justify-center transition-all">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-sky-600 text-white text-[9px] font-bold flex items-center justify-center">1</span>
+          </button>
+          <button type="button" data-app="skills" title="Skills" class="dock-btn w-10 h-10 rounded-xl bg-white text-neutral-600 border border-black/[0.07] hover:text-[#171717] flex items-center justify-center transition-all">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+          </button>
+          <button type="button" data-app="education" title="Education" class="dock-btn w-10 h-10 rounded-xl bg-white text-neutral-600 border border-black/[0.07] hover:text-[#171717] flex items-center justify-center transition-all">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Right Main Dashboard Pane -->
+        <div id="workspacePane" class="lg:col-span-7 p-5 sm:p-6 bg-white"></div>
+      </div>
+    </div>
+
+    <!-- 3-Column Feature Row Below Window -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 reveal">
+      <div>
+        <h3 class="font-semibold text-[15.5px] text-[#171717]">Clean layered architecture</h3>
+        <p class="text-sm text-neutral-500 mt-1.5 leading-relaxed">
+          Structured Controller, Service, and JPA Repository patterns in Java &amp; Spring Boot designed for maintainability and testing.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-[15.5px] text-[#171717]">Scalable REST APIs</h3>
+        <p class="text-sm text-neutral-500 mt-1.5 leading-relaxed">
+          FastAPI and Django backends connected seamlessly with React.js, Next.js, and React Native clients over clean endpoints.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-[15.5px] text-[#171717]">Generative AI workflows</h3>
+        <p class="text-sm text-neutral-500 mt-1.5 leading-relaxed">
+          Hands-on LLM integration, AI chatbots, and prompt engineering woven directly into full-stack application features.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: 3-STEP EXPANDING ACCORDION ==================== -->
+  <section id="process" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 scroll-mt-16">
+    <div class="text-center max-w-2xl mx-auto space-y-3 reveal">
+      <h2 class="text-3xl sm:text-[42px] font-medium tracking-[-0.025em] leading-[1.12]">
+        From clean architecture to production-ready apps.
+      </h2>
+      <p class="text-[15.5px] sm:text-[16.5px] text-neutral-500 leading-relaxed">
+        How Brajin approaches every project—from modeling databases and APIs to integrating LLMs and shipping reliable interfaces. Click any step to expand.
+      </p>
+    </div>
+
+    <div class="step-accordion mt-12 flex gap-3.5 h-[430px] reveal">
+      <!-- Panel 1: 1 Architect -->
+      <div class="step-panel expanded rounded-[22px] p-6 flex flex-col justify-between text-white" data-step="0" style="background: linear-gradient(155deg, #2563eb 0%, #38bdf8 55%, #34d399 100%);">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#171717] text-xs font-semibold shadow-sm">
+            <span>1</span><span>Architect</span>
+          </span>
+        </div>
+
+        <div class="step-expanded-body space-y-4">
+          <h3 class="text-2xl sm:text-3xl font-medium tracking-tight">Design layered APIs &amp; data models</h3>
+          <div class="frosted-widget rounded-2xl p-4 text-[#171717] max-w-md space-y-2.5">
+            <div class="bg-[#171717] text-white text-xs rounded-xl px-3 py-2 w-fit">
+              How should the E-Commerce backend be structured?
+            </div>
+            <div class="text-xs text-neutral-700 leading-relaxed">
+              Separate HTTP handling in <strong>Controllers</strong>, business rules in <strong>Services</strong>, and persistent PostgreSQL/MySQL queries in <strong>JPA Repositories</strong> with JWT + RBAC protection.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: 2 Build -->
+      <div class="step-panel rounded-[22px] p-6 flex flex-col justify-between text-white" data-step="1" style="background: linear-gradient(155deg, #0f766e 0%, #0ea5e9 58%, #818cf8 100%);">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/35 backdrop-blur-md text-white text-xs font-semibold">
+            <span>2</span><span>Build</span>
+          </span>
+        </div>
+
+        <div class="step-expanded-body space-y-4">
+          <h3 class="text-2xl sm:text-3xl font-medium tracking-tight">Connect FastAPI, React &amp; LLM workflows</h3>
+          <div class="frosted-widget rounded-2xl p-4 text-[#171717] max-w-md space-y-2.5">
+            <div class="bg-[#171717] text-white text-xs rounded-xl px-3 py-2 w-fit">
+              What powers the Auction App &amp; E-DNA Analysis?
+            </div>
+            <div class="text-xs text-neutral-700 leading-relaxed">
+              Scalable <strong>FastAPI</strong> endpoints wired to a <strong>React Native</strong> client for live auction workflows, plus full-stack <strong>LLM integration</strong> for E-DNA sequence analysis.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: 3 Ship -->
+      <div class="step-panel rounded-[22px] p-6 flex flex-col justify-between text-white" data-step="2" style="background: linear-gradient(155deg, #b45309 0%, #f59e0b 52%, #fb7185 100%);">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/35 backdrop-blur-md text-white text-xs font-semibold">
+            <span>3</span><span>Ship</span>
+          </span>
+        </div>
+
+        <div class="step-expanded-body space-y-4">
+          <h3 class="text-2xl sm:text-3xl font-medium tracking-tight">Validate endpoints &amp; deploy cleanly</h3>
+          <div class="frosted-widget rounded-2xl p-4 text-[#171717] max-w-md space-y-2.5">
+            <div class="bg-[#171717] text-white text-xs rounded-xl px-3 py-2 w-fit">
+              How are builds tested and deployed?
+            </div>
+            <div class="text-xs text-neutral-700 leading-relaxed">
+              Every CRUD and auction route is verified in <strong>Postman</strong>, versioned with <strong>Git &amp; GitHub</strong>, containerized in <strong>Docker</strong>, and shipped via <strong>Vercel</strong> or <strong>Netlify</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: ASYMMETRIC FEATURE BENTO GRID ==================== -->
+  <section id="toolkit" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 scroll-mt-16">
+    <div class="text-center max-w-2xl mx-auto space-y-3 reveal">
+      <h2 class="text-3xl sm:text-[42px] font-medium tracking-[-0.025em] leading-[1.12]">
+        Everything in Brajin's toolkit, ready to put to work.
+      </h2>
+      <p class="text-[15.5px] sm:text-[16.5px] text-neutral-500 leading-relaxed">
+        Full-stack web fundamentals, backend frameworks, database modeling, API security, and Generative AI—all grounded in real project builds.
+      </p>
+    </div>
+
+    <div class="mt-12 space-y-5">
+      <!-- Row 1: Wide Left (2/3) + Narrow Right (1/3) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 reveal">
+        <!-- Bento 1 -->
+        <div class="lg:col-span-8 bg-white rounded-[24px] p-6 sm:p-7 border border-black/[0.07] flex flex-col justify-between gap-6">
+          <div class="space-y-2.5">
+            <h3 class="text-xl sm:text-2xl font-medium tracking-tight">
+              Developer identity <span class="text-neutral-400">ready for your engineering team.</span>
+            </h3>
+            <p class="text-sm text-neutral-500 max-w-xl">
+              B.E. Computer Science &amp; Engineering undergraduate combining hands-on backend internship experience with modern full-stack web craft.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs">
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">B.E. CSE '27</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">CGPA 8.35</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">GitHub</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">LinkedIn</span>
+            </div>
+          </div>
+
+          <div class="bento-sky-1 rounded-2xl p-5 sm:p-6">
+            <div class="frosted-widget rounded-2xl p-5 max-w-lg mx-auto space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-black/[0.06] pb-2.5">
+                <span class="font-semibold text-sm">Brajin S J &mdash; Developer Profile</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium text-[11px]">Open to Roles</span>
+              </div>
+              <div class="grid grid-cols-2 gap-y-2 gap-x-4">
+                <div><span class="text-neutral-400 block">College</span><span class="font-medium">Hindusthan College of Engg.</span></div>
+                <div><span class="text-neutral-400 block">Degree</span><span class="font-medium">B.E. CSE (2023–2027)</span></div>
+                <div><span class="text-neutral-400 block">Email</span><span class="font-mono text-[11px]">brajinbrajin10@gmail.com</span></div>
+                <div><span class="text-neutral-400 block">Phone</span><span class="font-mono text-[11px]">+91 9952557410</span></div>
+                <div><span class="text-neutral-400 block">GitHub</span><span class="font-mono text-[11px]">github.com/jacksparro-w</span></div>
+                <div><span class="text-neutral-400 block">LinkedIn</span><span class="font-mono text-[11px]">linkedin.com/in/brajin-s-j</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 2 -->
+        <div class="lg:col-span-4 bg-white rounded-[24px] p-6 sm:p-7 border border-black/[0.07] flex flex-col justify-between gap-6">
+          <div class="space-y-2.5">
+            <h3 class="text-xl sm:text-2xl font-medium tracking-tight">
+              Security &amp; Auth. <span class="text-neutral-400">Built into every route.</span>
+            </h3>
+            <p class="text-sm text-neutral-500">
+              Token-based authentication and role-based access control protecting backend endpoints.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs">
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">JWT Auth</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">RBAC</span>
+            </div>
+          </div>
+
+          <div class="bento-sky-2 rounded-2xl p-4 space-y-3">
+            <div class="bg-[#171717] text-white rounded-xl p-4 shadow-md">
+              <div class="flex items-center justify-between text-[11px] text-neutral-400">
+                <span>Auth Token</span>
+                <span class="text-emerald-400 font-mono">VERIFIED</span>
+              </div>
+              <div class="font-mono text-sm font-semibold mt-2">JWT + RBAC</div>
+              <div class="text-[11px] text-neutral-400 mt-1">Bearer &bull; Role Guards Active</div>
+            </div>
+            <div class="frosted-widget rounded-xl p-3 text-xs space-y-1.5 font-mono">
+              <div class="flex justify-between"><span>POST /auctions/bid</span><span class="text-emerald-700">200</span></div>
+              <div class="flex justify-between"><span>PUT /products/:id</span><span class="text-emerald-700">200</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Narrow Left (1/3) + Wide Right (2/3) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 reveal">
+        <!-- Bento 3 -->
+        <div class="lg:col-span-4 bg-white rounded-[24px] p-6 sm:p-7 border border-black/[0.07] flex flex-col justify-between gap-6">
+          <div class="space-y-2.5">
+            <h3 class="text-xl sm:text-2xl font-medium tracking-tight">
+              Modern Frontend <span class="text-neutral-400">shipped fast.</span>
+            </h3>
+            <p class="text-sm text-neutral-500">
+              Responsive interfaces crafted with React.js, Next.js, TypeScript, and Tailwind CSS.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs">
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">React.js</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">Next.js</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">TypeScript</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">Tailwind</span>
+            </div>
+          </div>
+
+          <div class="bento-sky-3 rounded-2xl p-4">
+            <div class="frosted-widget rounded-xl p-3.5 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold">UI &amp; Deployment</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium">Live</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                <div class="bg-white/80 rounded-lg p-2 text-center">Vercel</div>
+                <div class="bg-white/80 rounded-lg p-2 text-center">Netlify</div>
+                <div class="bg-white/80 rounded-lg p-2 text-center">HTML5</div>
+                <div class="bg-white/80 rounded-lg p-2 text-center">CSS3</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 4 -->
+        <div class="lg:col-span-8 bg-white rounded-[24px] p-6 sm:p-7 border border-black/[0.07] flex flex-col justify-between gap-6">
+          <div class="space-y-2.5">
+            <h3 class="text-xl sm:text-2xl font-medium tracking-tight">
+              Backend &amp; Databases <span class="text-neutral-400">engineered to scale.</span>
+            </h3>
+            <p class="text-sm text-neutral-500 max-w-xl">
+              Production-minded REST APIs in Java Spring Boot, Python FastAPI, and Django backed by relational PostgreSQL data modeling.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs">
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">Java &amp; Spring Boot</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">Python &amp; FastAPI</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">Django (Basic)</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">PostgreSQL</span>
+            </div>
+          </div>
+
+          <div class="bento-sky-4 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="frosted-widget rounded-xl p-4 space-y-2 text-xs">
+              <div class="font-semibold text-neutral-800">Spring Boot Layered Flow</div>
+              <div class="font-mono text-[11px] space-y-1.5">
+                <div class="bg-white rounded-lg px-2.5 py-1.5 border border-black/5">1. REST Controller</div>
+                <div class="bg-white rounded-lg px-2.5 py-1.5 border border-black/5">2. Business Service</div>
+                <div class="bg-white rounded-lg px-2.5 py-1.5 border border-black/5">3. JPA Repository &rarr; PostgreSQL</div>
+              </div>
+            </div>
+            <div class="frosted-widget rounded-xl p-4 space-y-2 text-xs">
+              <div class="font-semibold text-neutral-800">FastAPI Auction Service</div>
+              <div class="font-mono text-[11px] space-y-1.5">
+                <div class="bg-white rounded-lg px-2.5 py-1.5 border border-black/5">React Native Client &harr; API</div>
+                <div class="bg-white rounded-lg px-2.5 py-1.5 border border-black/5">Auction Workflows &amp; Requests</div>
+                <div class="bg-white rounded-lg px-2.5 py-1.5 border border-black/5">Validated via Postman</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Wide Left (2/3) + Narrow Right (1/3) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 reveal">
+        <!-- Bento 5 -->
+        <div class="lg:col-span-8 bg-white rounded-[24px] p-6 sm:p-7 border border-black/[0.07] flex flex-col justify-between gap-6">
+          <div class="space-y-2.5">
+            <h3 class="text-xl sm:text-2xl font-medium tracking-tight">
+              Generative AI &amp; LLMs <span class="text-neutral-400">integrated into real workflows.</span>
+            </h3>
+            <p class="text-sm text-neutral-500 max-w-xl">
+              Applying prompt engineering, AI chatbots, and LLM-powered application integration—demonstrated in the full-stack E-DNA Analysis solution.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs">
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">Generative AI</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">AI Chatbots</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">Prompt Engineering</span>
+            </div>
+          </div>
+
+          <div class="bento-sky-5 rounded-2xl p-5">
+            <div class="frosted-widget rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono">
+              <div class="bg-white rounded-lg px-3 py-2 border border-black/5 text-center w-full sm:w-auto">E-DNA Input</div>
+              <span class="text-neutral-500">&rarr;</span>
+              <div class="bg-[#171717] text-white rounded-lg px-3 py-2 text-center w-full sm:w-auto">LLM Workflow Engine</div>
+              <span class="text-neutral-500">&rarr;</span>
+              <div class="bg-white rounded-lg px-3 py-2 border border-black/5 text-center w-full sm:w-auto">Full-Stack UI Output</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 6 -->
+        <div class="lg:col-span-4 bg-white rounded-[24px] p-6 sm:p-7 border border-black/[0.07] flex flex-col justify-between gap-6">
+          <div class="space-y-2.5">
+            <h3 class="text-xl sm:text-2xl font-medium tracking-tight">
+              Academic foundation <span class="text-neutral-400">&amp; daily tools.</span>
+            </h3>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs">
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">Docker</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">Git</span>
+              <span class="px-2.5 py-1 rounded-lg border border-black/10 bg-[#FAFAF8]">Postman</span>
+            </div>
+          </div>
+
+          <div class="bento-sky-6 rounded-2xl p-4">
+            <div class="frosted-widget rounded-xl p-3.5 space-y-2.5 text-xs">
+              <div class="flex justify-between items-start gap-2">
+                <div><div class="font-semibold">Hindusthan College of Engg.</div><div class="text-neutral-500">B.E. CSE &bull; 2023–2027</div></div>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-mono font-semibold shrink-0">8.35</span>
+              </div>
+              <div class="border-t border-black/[0.06] pt-2 flex justify-between items-start gap-2">
+                <div><div class="font-semibold">S.N.M. Hindu Vidyalaya</div><div class="text-neutral-500">12th Standard &bull; 2022–2023</div></div>
+                <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-700 font-mono font-semibold shrink-0">90%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: INTERACTIVE BUILDS SHOWCASE CAROUSEL ==================== -->
+  <section id="builds" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 scroll-mt-16">
+    <div class="text-center max-w-2xl mx-auto space-y-3 reveal">
+      <h2 class="text-3xl sm:text-[42px] font-medium tracking-[-0.025em] leading-[1.12]">
+        Projects &amp; internship work<br />
+        <span class="text-neutral-400">built from the ground up</span>
+      </h2>
+      <p class="text-[15.5px] sm:text-[16.5px] text-neutral-500 leading-relaxed">
+        Switch between Brajin's core engineering builds to inspect architecture highlights and resume milestones.
+      </p>
+    </div>
+
+    <!-- 4-Column Snapshot Metric Row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 reveal">
+      <div class="bg-white rounded-2xl p-5 border border-black/[0.07]">
+        <div class="text-xs text-neutral-500">B.E. CSE CGPA</div>
+        <div class="text-2xl font-semibold mt-1">8.35</div>
+        <svg viewBox="0 0 120 26" class="w-full h-6 mt-2 text-teal-500"><polyline fill="none" stroke="currentColor" stroke-width="2" points="0,22 25,18 55,14 85,9 120,5" /></svg>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-black/[0.07]">
+        <div class="text-xs text-neutral-500">12th Standard</div>
+        <div class="text-2xl font-semibold mt-1">90%</div>
+        <svg viewBox="0 0 120 26" class="w-full h-6 mt-2 text-sky-500"><polyline fill="none" stroke="currentColor" stroke-width="2" points="0,20 35,16 70,11 120,4" /></svg>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-black/[0.07]">
+        <div class="text-xs text-neutral-500">Featured Builds</div>
+        <div class="text-2xl font-semibold mt-1">3</div>
+        <svg viewBox="0 0 120 26" class="w-full h-6 mt-2 text-violet-500"><polyline fill="none" stroke="currentColor" stroke-width="2" points="0,22 40,22 40,14 80,14 80,6 120,6" /></svg>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-black/[0.07]">
+        <div class="text-xs text-neutral-500">Internship Role</div>
+        <div class="text-2xl font-semibold mt-1">FastAPI</div>
+        <svg viewBox="0 0 120 26" class="w-full h-6 mt-2 text-emerald-500"><polyline fill="none" stroke="currentColor" stroke-width="2" points="0,22 30,17 65,12 95,8 120,4" /></svg>
+      </div>
+    </div>
+
+    <!-- Interactive Pill Tab Bar -->
+    <div class="flex flex-wrap items-center justify-center gap-2 mt-10 reveal" id="carouselTabs">
+      <button type="button" data-slide="0" class="slide-tab px-4 py-2 rounded-full text-xs font-medium bg-[#171717] text-white transition-all">FastAPI Auction App</button>
+      <button type="button" data-slide="1" class="slide-tab px-4 py-2 rounded-full text-xs font-medium bg-white border border-black/10 text-neutral-600 hover:text-[#171717] transition-all">Spring Boot E-Commerce</button>
+      <button type="button" data-slide="2" class="slide-tab px-4 py-2 rounded-full text-xs font-medium bg-white border border-black/10 text-neutral-600 hover:text-[#171717] transition-all">E-DNA Analysis</button>
+    </div>
+
+    <!-- Active Showcase Card -->
+    <div id="carouselStage" class="mt-6 reveal"></div>
+
+    <!-- Pagination Controls -->
+    <div class="flex items-center justify-center gap-4 mt-6">
+      <button id="prevSlideBtn" type="button" aria-label="Previous project" class="w-9 h-9 rounded-full bg-white border border-black/10 flex items-center justify-center hover:bg-neutral-100 transition-colors">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+      </button>
+      <div id="carouselDots" class="flex items-center gap-2"></div>
+      <button id="nextSlideBtn" type="button" aria-label="Next project" class="w-9 h-9 rounded-full bg-white border border-black/10 flex items-center justify-center hover:bg-neutral-100 transition-colors">
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: FINAL CTA ==================== -->
+  <section id="cta" class="max-w-3xl mx-auto px-5 sm:px-8 pt-16 pb-28 text-center space-y-6 reveal">
+    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 mx-auto flex items-center justify-center font-serif text-2xl shadow-sm">B</div>
+    <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.025em] leading-[1.12]">
+      Let's build your next<br />
+      <span class="text-neutral-400">scalable application</span>
+    </h2>
+    <p class="text-sm sm:text-base text-neutral-500">
+      brajinbrajin10@gmail.com &bull; +91 9952557410
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+      <button id="ctaCopyEmailBtn" type="button" class="px-5 py-3 rounded-[8px] bg-[#171717] text-[#F5F5F2] text-sm font-medium hover:opacity-90 transition-opacity">
+        Copy Email
+      </button>
+      <a href="https://linkedin.com/in/brajin-s-j" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-[8px] bg-white border border-black/10 text-sm font-medium hover:bg-neutral-50 transition-colors">
+        <i data-lucide="linkedin" class="w-4 h-4"></i>
+        <span>Connect on LinkedIn</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: MOSAIC-FADE ILLUSTRATED FOOTER ==================== -->
+  <footer class="relative overflow-hidden">
+    <!-- Top Mosaic Square-Block Fade from Off-White into Landscape -->
+    <div id="footerMosaic" class="mosaic-edge relative z-20"></div>
+
+    <div class="relative min-h-[280px] flex flex-col justify-end">
+      <img
+        src="./assets/hero-bg.png"
+        alt="Illustrated landscape footer"
+        class="absolute inset-0 w-full h-full object-cover object-bottom"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent"></div>
+
+      <div class="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-9 py-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 text-white">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/45 bg-white/10 backdrop-blur-md font-medium">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> B.E. CSE '27
+            </span>
+            <span class="text-white/90">Hindusthan College of Engineering</span>
+          </div>
+          <div class="text-xs text-white/80">&copy; 2026 Brajin S J &mdash; Software Developer</div>
+        </div>
+
+        <div class="flex flex-col sm:items-end gap-3">
+          <div class="flex items-center gap-2">
+            <a href="https://github.com/jacksparro-w" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-8 h-8 rounded-lg bg-white text-[#171717] flex items-center justify-center hover:opacity-90 transition-opacity">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </a>
+            <a href="https://linkedin.com/in/brajin-s-j" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 rounded-lg bg-white text-[#171717] flex items-center justify-center hover:opacity-90 transition-opacity">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/90">
+            <a href="#home" class="hover:underline">Home</a>
+            <a href="#workspace" class="hover:underline">Workspace</a>
+            <a href="#process" class="hover:underline">Approach</a>
+            <a href="#toolkit" class="hover:underline">Toolkit</a>
+            <a href="#builds" class="hover:underline">Projects</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-[#F5F5F2] text-[#171717] rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-black/10 relative">
+      <button id="closeDetailBtn" type="button" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-black/5 flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300 bg-[#171717] text-[#F5F5F2] px-4 py-2.5 rounded-xl text-sm shadow-xl">
+    Copied
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
